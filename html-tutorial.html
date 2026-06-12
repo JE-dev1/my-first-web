@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML이 뭔가요?</title>
+  <style>
+    :root {
+      --bg: #f0f4ff;
+      --card-bg: #ffffff;
+      --text: #2d3748;
+      --text-sub: #4a5568;
+      --h2-accent: #4f46e5;
+      --h2-border: #e0e7ff;
+      --h3-accent: #5b21b6;
+      --border: #e2e8f0;
+      --demo-bg: #fafafa;
+      --demo-h1: #1a202c;
+      --demo-h2: #2d3748;
+      --demo-h3: #4a5568;
+      --demo-h4: #718096;
+      --pre-bg: #1e1e2e;
+      --pre-text: #cdd6f4;
+      --th-bg: #4f46e5;
+      --td-even: #f8f8ff;
+      --td-accent: #7c3aed;
+      --tip-bg: #fffbeb;
+      --tip-text: #92400e;
+      --link: #4f46e5;
+      --list-color: #4a5568;
+      --hr-start: #e0e7ff;
+      --toggle-bg: rgba(79,70,229,0.08);
+      --toggle-border: rgba(79,70,229,0.25);
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #e2e8f0;
+      --text-sub: #cbd5e1;
+      --h2-accent: #818cf8;
+      --h2-border: #334155;
+      --h3-accent: #a78bfa;
+      --border: #334155;
+      --demo-bg: #0f172a;
+      --demo-h1: #f1f5f9;
+      --demo-h2: #e2e8f0;
+      --demo-h3: #cbd5e1;
+      --demo-h4: #94a3b8;
+      --pre-bg: #0d0d1a;
+      --pre-text: #cdd6f4;
+      --th-bg: #3730a3;
+      --td-even: #243144;
+      --td-accent: #c4b5fd;
+      --tip-bg: #1c1400;
+      --tip-text: #fcd34d;
+      --link: #818cf8;
+      --list-color: #cbd5e1;
+      --hr-start: #334155;
+      --toggle-bg: rgba(99,102,241,0.15);
+      --toggle-border: rgba(99,102,241,0.35);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 40px 20px;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    .container { max-width: 780px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 32px rgba(79,70,229,0.3);
+    }
+    header h1 { font-size: 2em; margin-bottom: 10px; }
+    header p { opacity: 0.85; font-size: 1.05em; line-height: 1.7; }
+
+    .section {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: background 0.4s;
+    }
+
+    h2 {
+      font-size: 1.4em;
+      color: var(--h2-accent);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--h2-border);
+      transition: color 0.4s, border-color 0.4s;
+    }
+
+    h3 {
+      font-size: 1.1em;
+      color: var(--h3-accent);
+      margin: 24px 0 12px;
+      transition: color 0.4s;
+    }
+    h3:first-child { margin-top: 0; }
+
+    p {
+      line-height: 1.8;
+      margin-bottom: 14px;
+      color: var(--text-sub);
+      transition: color 0.4s;
+    }
+    b { color: var(--text); }
+
+    pre {
+      background: var(--pre-bg);
+      color: var(--pre-text);
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-size: 0.88em;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin: 16px 0;
+      border-left: 4px solid #7c3aed;
+      transition: background 0.4s;
+    }
+
+    hr {
+      border: none;
+      height: 2px;
+      background: linear-gradient(to right, var(--hr-start), transparent);
+      margin: 28px 0;
+      transition: background 0.4s;
+    }
+
+    .demo {
+      background: var(--demo-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 12px 0;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .demo h1 { font-size: 1.8em; color: var(--demo-h1); -webkit-text-fill-color: var(--demo-h1); }
+    .demo h2 { font-size: 1.4em; color: var(--demo-h2); border: none; padding: 0; margin: 4px 0; }
+    .demo h3 { font-size: 1.15em; color: var(--demo-h3); margin: 4px 0; }
+    .demo h4 { font-size: 1em; color: var(--demo-h4); margin: 4px 0; }
+    .demo p  { margin: 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.95em;
+    }
+    th {
+      background: var(--th-bg);
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      transition: background 0.4s;
+    }
+    td {
+      padding: 11px 16px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s, border-color 0.4s;
+    }
+    tr:nth-child(even) td { background: var(--td-even); }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-family: monospace; font-size: 0.9em; color: var(--td-accent); font-weight: bold; }
+
+    a { color: var(--link); transition: color 0.4s; }
+
+    ul, ol { padding-left: 24px; line-height: 2; color: var(--list-color); transition: color 0.4s; }
+
+    .tip {
+      background: var(--tip-bg);
+      border-left: 4px solid #f59e0b;
+      border-radius: 0 10px 10px 0;
+      padding: 14px 18px;
+      color: var(--tip-text);
+      font-size: 0.95em;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    .congrats {
+      text-align: center;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: white;
+      border-radius: 16px;
+      padding: 28px;
+      font-size: 1.1em;
+      margin-top: 8px;
+    }
+
+    /* ── 다크/라이트 토글 스위치 ── */
+    .theme-toggle-wrapper {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 40px;
+      background: var(--toggle-bg);
+      border: 1px solid var(--toggle-border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .toggle-icon { font-size: 1em; user-select: none; }
+    .toggle-switch { position: relative; display: inline-block; cursor: pointer; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .track {
+      display: block;
+      width: 42px;
+      height: 22px;
+      background: #94a3b8;
+      border-radius: 11px;
+      position: relative;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+    .toggle-switch input:checked + .track { background: #6366f1; }
+    .thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .toggle-switch input:checked + .track .thumb { transform: translateX(20px); }
+  </style>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', saved);
+      window.addEventListener('DOMContentLoaded', function () {
+        const cb = document.getElementById('themeToggle');
+        if (cb) cb.checked = saved === 'dark';
+      });
+    })();
+    function toggleTheme(cb) {
+      const theme = cb.checked ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+    }
+  </script>
+</head>
+<body>
+<div class="theme-toggle-wrapper">
+  <span class="toggle-icon">☀️</span>
+  <label class="toggle-switch">
+    <input type="checkbox" id="themeToggle" onchange="toggleTheme(this)">
+    <span class="track"><span class="thumb"></span></span>
+  </label>
+  <span class="toggle-icon">🌙</span>
+</div>
+
+<div class="container">
+
+  <header>
+    <h1>HTML이란 무엇인가요?</h1>
+    <p>
+      HTML은 <b>HyperText Markup Language</b>의 줄임말입니다.<br>
+      쉽게 말하면, <b>웹페이지의 뼈대</b>를 만드는 언어예요.<br>
+      지금 보고 있는 이 페이지도 HTML로 만들어졌습니다!
+    </p>
+  </header>
+
+  <div class="section">
+    <h2>HTML의 기본 구조</h2>
+    <p>모든 HTML 파일은 아래와 같은 구조로 시작합니다:</p>
+    <pre>
+&lt;!DOCTYPE html&gt;          ← "이 파일은 HTML입니다"라고 선언하는 첫 줄
+
+&lt;html&gt;                   ← HTML 문서의 시작
+  &lt;head&gt;                 ← 눈에 안 보이는 정보 (제목, 언어 설정 등)
+    &lt;title&gt;제목&lt;/title&gt;  ← 브라우저 탭에 표시되는 제목
+  &lt;/head&gt;
+
+  &lt;body&gt;                 ← 눈에 보이는 내용이 여기에!
+    ...
+  &lt;/body&gt;
+&lt;/html&gt;                  ← HTML 문서의 끝</pre>
+  </div>
+
+  <div class="section">
+    <h2>태그(Tag)란?</h2>
+    <p>
+      HTML은 <b>태그</b>라는 것으로 이루어져 있어요.<br>
+      태그는 꺾쇠 괄호 <b>&lt; &gt;</b> 안에 명령어를 넣은 것입니다.
+    </p>
+    <p>태그는 보통 <b>여는 태그</b>와 <b>닫는 태그</b>가 짝을 이룹니다:</p>
+    <pre>
+&lt;p&gt; 안녕하세요 &lt;/p&gt;
+  ↑ 여는 태그    ↑ 닫는 태그 (슬래시 / 가 붙어요)</pre>
+    <p>태그 사이에 있는 내용이 화면에 표시됩니다.</p>
+  </div>
+
+  <div class="section">
+    <h2>자주 쓰는 태그들</h2>
+
+    <h3>1. 제목 태그 — h1 ~ h6</h3>
+    <p>숫자가 작을수록 더 크고 굵은 제목이에요.</p>
+    <div class="demo">
+      <h1>h1 — 가장 큰 제목</h1>
+      <h2>h2 — 두 번째 제목</h2>
+      <h3>h3 — 세 번째 제목</h3>
+      <h4>h4 — 네 번째 제목</h4>
+    </div>
+    <pre>
+&lt;h1&gt;가장 큰 제목&lt;/h1&gt;
+&lt;h2&gt;두 번째 제목&lt;/h2&gt;
+&lt;h3&gt;세 번째 제목&lt;/h3&gt;</pre>
+
+    <hr>
+
+    <h3>2. 문단 태그 — p</h3>
+    <p>이것은 p 태그로 만든 문단입니다. 글을 쓸 때 가장 많이 쓰는 태그예요.</p>
+    <p>p 태그를 새로 쓰면 자동으로 줄이 바뀝니다.</p>
+    <pre>
+&lt;p&gt;첫 번째 문단&lt;/p&gt;
+&lt;p&gt;두 번째 문단&lt;/p&gt;</pre>
+
+    <hr>
+
+    <h3>3. 줄바꿈 태그 — br</h3>
+    <p>
+      br 태그는 닫는 태그 없이 혼자 씁니다.<br>
+      이렇게 문단 안에서 줄을 바꾸고 싶을 때 사용해요.
+    </p>
+    <pre>
+&lt;p&gt;
+  첫 번째 줄&lt;br&gt;
+  두 번째 줄
+&lt;/p&gt;</pre>
+
+    <hr>
+
+    <h3>4. 굵게, 기울임 — b, i</h3>
+    <div class="demo">
+      <p><b>b 태그는 글자를 굵게</b> 만들어요.<br>
+      <i>i 태그는 글자를 기울임꼴</i>로 만들어요.<br>
+      <b><i>둘을 같이 쓸 수도 있어요!</i></b></p>
+    </div>
+    <pre>
+&lt;b&gt;굵은 글자&lt;/b&gt;
+&lt;i&gt;기울어진 글자&lt;/i&gt;
+&lt;b&gt;&lt;i&gt;굵고 기울어진 글자&lt;/i&gt;&lt;/b&gt;</pre>
+
+    <hr>
+
+    <h3>5. 목록 태그 — ul, ol, li</h3>
+    <p><b>ul</b> — 순서 없는 목록 (점 불릿)</p>
+    <div class="demo">
+      <ul style="padding-left:20px;margin:0;">
+        <li>사과</li>
+        <li>바나나</li>
+        <li>딸기</li>
+      </ul>
+    </div>
+    <p><b>ol</b> — 순서 있는 목록 (번호)</p>
+    <div class="demo">
+      <ol style="padding-left:20px;margin:0;">
+        <li>HTML 배우기</li>
+        <li>CSS 배우기</li>
+        <li>웹사이트 만들기</li>
+      </ol>
+    </div>
+    <pre>
+&lt;ul&gt;
+  &lt;li&gt;사과&lt;/li&gt;
+  &lt;li&gt;바나나&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;첫 번째&lt;/li&gt;
+  &lt;li&gt;두 번째&lt;/li&gt;
+&lt;/ol&gt;</pre>
+
+    <hr>
+
+    <h3>6. 링크 태그 — a</h3>
+    <p>클릭하면 다른 페이지로 이동하는 링크를 만들어요.</p>
+    <div class="demo"><a href="https://www.naver.com">네이버로 이동하기</a></div>
+    <pre>
+&lt;a href="https://www.naver.com"&gt;네이버로 이동하기&lt;/a&gt;</pre>
+    <p><b>href</b>는 이동할 주소를 지정하는 <b>속성(attribute)</b>이에요.</p>
+
+    <hr>
+
+    <h3>7. 이미지 태그 — img</h3>
+    <p>img 태그는 이미지를 표시해요. br처럼 닫는 태그가 없습니다.</p>
+    <pre>
+&lt;img src="사진파일.jpg" alt="사진 설명"&gt;</pre>
+    <p>
+      <b>src</b> — 이미지 파일의 경로<br>
+      <b>alt</b> — 이미지가 안 보일 때 대신 표시할 텍스트
+    </p>
+
+    <hr>
+
+    <h3>8. 가로줄 태그 — hr</h3>
+    <p>이 섹션들 사이에 있는 선이 hr 태그입니다. 내용을 구분할 때 써요.</p>
+    <pre>&lt;hr&gt;</pre>
+  </div>
+
+  <div class="section">
+    <h2>속성(Attribute)이란?</h2>
+    <p>
+      태그에 추가 정보를 주는 것을 <b>속성</b>이라고 해요.<br>
+      여는 태그 안에 <b>속성이름="값"</b> 형태로 씁니다.
+    </p>
+    <pre>
+&lt;a href="https://www.google.com"&gt;구글&lt;/a&gt;
+    ↑ 속성이름  ↑ 값
+
+&lt;img src="photo.jpg" alt="내 사진"&gt;
+       ↑ 첫 번째 속성   ↑ 두 번째 속성 (여러 개도 가능)</pre>
+  </div>
+
+  <div class="section">
+    <h2>정리</h2>
+    <table>
+      <tr><th>태그</th><th>하는 일</th></tr>
+      <tr><td>&lt;h1&gt; ~ &lt;h6&gt;</td><td>제목 (숫자가 작을수록 크고 굵음)</td></tr>
+      <tr><td>&lt;p&gt;</td><td>문단 (글 내용)</td></tr>
+      <tr><td>&lt;br&gt;</td><td>줄바꿈</td></tr>
+      <tr><td>&lt;b&gt;</td><td>굵게</td></tr>
+      <tr><td>&lt;i&gt;</td><td>기울임꼴</td></tr>
+      <tr><td>&lt;ul&gt; &lt;ol&gt; &lt;li&gt;</td><td>목록</td></tr>
+      <tr><td>&lt;a&gt;</td><td>링크</td></tr>
+      <tr><td>&lt;img&gt;</td><td>이미지</td></tr>
+      <tr><td>&lt;hr&gt;</td><td>가로줄 (구분선)</td></tr>
+      <tr><td>&lt;table&gt;</td><td>표 (지금 이 표가 table 태그!)</td></tr>
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>직접 해보세요!</h2>
+    <p>이 파일(html-tutorial.html)을 VSCode로 열어서 따라 해보세요:</p>
+    <ol>
+      <li>&lt;h1&gt; 태그 안의 글자를 바꿔보세요</li>
+      <li>&lt;p&gt; 태그를 하나 추가해보세요</li>
+      <li>&lt;ul&gt; 목록에 항목을 추가해보세요</li>
+      <li>저장하고 브라우저에서 새로고침(F5)으로 확인하세요</li>
+    </ol>
+    <div class="congrats" style="margin-top:24px;">
+      축하합니다! 이제 HTML의 기초를 알게 되었어요! 🎉
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

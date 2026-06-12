@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>공항 영어 단어장</title>
+  <style>
+    :root {
+      --bg: #f0f7ff;
+      --card-bg: #ffffff;
+      --text: #2d3748;
+      --th-bg: #e0f2fe;
+      --th-text: #0369a1;
+      --th-border: #bae6fd;
+      --td-border: #f0f9ff;
+      --td-even: #f8fbff;
+      --td-hover: #e0f2fe;
+      --td-first: #0369a1;
+      --tip-bg: #fffbeb;
+      --tip-border-l: #f59e0b;
+      --tip-border: #fde68a;
+      --tip-text: #92400e;
+      --tip-b: #b45309;
+      --toggle-bg: rgba(14,165,233,0.1);
+      --toggle-border: rgba(14,165,233,0.3);
+    }
+    [data-theme="dark"] {
+      --bg: #0c1a2e;
+      --card-bg: #1e293b;
+      --text: #e2e8f0;
+      --th-bg: #0c4a6e;
+      --th-text: #7dd3fc;
+      --th-border: #0369a1;
+      --td-border: #1e3a5f;
+      --td-even: #1a2f48;
+      --td-hover: #1d3a56;
+      --td-first: #38bdf8;
+      --tip-bg: #1c1400;
+      --tip-border-l: #d97706;
+      --tip-border: #92400e;
+      --tip-text: #fcd34d;
+      --tip-b: #fbbf24;
+      --toggle-bg: rgba(14,165,233,0.15);
+      --toggle-border: rgba(14,165,233,0.35);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 40px 20px;
+      transition: background 0.4s, color 0.4s;
+    }
+
+    .container { max-width: 860px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: white;
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 32px;
+      box-shadow: 0 8px 32px rgba(14,165,233,0.3);
+      text-align: center;
+    }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    header p { opacity: 0.9; font-size: 1.05em; }
+
+    .section {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      transition: background 0.4s;
+    }
+
+    h2 {
+      font-size: 1.2em;
+      color: white;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.96em; }
+
+    th {
+      background: var(--th-bg);
+      color: var(--th-text);
+      padding: 12px 18px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 2px solid var(--th-border);
+      transition: background 0.4s, color 0.4s, border-color 0.4s;
+    }
+
+    td {
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--td-border);
+      line-height: 1.5;
+      transition: background 0.4s, border-color 0.4s;
+    }
+
+    tr:nth-child(even) td { background: var(--td-even); }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-weight: 600; color: var(--td-first); transition: color 0.4s; }
+    tr:hover td { background: var(--td-hover); }
+
+    .phrase td:first-child { font-style: italic; font-weight: normal; color: var(--td-first); }
+
+    .tip {
+      background: var(--tip-bg);
+      border: 1px solid var(--tip-border);
+      border-left: 5px solid var(--tip-border-l);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 20px;
+      color: var(--tip-text);
+      font-size: 0.97em;
+      line-height: 1.7;
+      transition: background 0.4s, color 0.4s, border-color 0.4s;
+    }
+    .tip b { color: var(--tip-b); transition: color 0.4s; }
+
+    /* ── 다크/라이트 토글 스위치 ── */
+    .theme-toggle-wrapper {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 40px;
+      background: var(--toggle-bg);
+      border: 1px solid var(--toggle-border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background 0.4s, border-color 0.4s;
+    }
+    .toggle-icon { font-size: 1em; user-select: none; }
+    .toggle-switch { position: relative; display: inline-block; cursor: pointer; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .track {
+      display: block;
+      width: 42px;
+      height: 22px;
+      background: #94a3b8;
+      border-radius: 11px;
+      position: relative;
+      transition: background 0.3s;
+      cursor: pointer;
+    }
+    .toggle-switch input:checked + .track { background: #0ea5e9; }
+    .thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      background: white;
+      border-radius: 50%;
+      transition: transform 0.3s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    .toggle-switch input:checked + .track .thumb { transform: translateX(20px); }
+  </style>
+  <script>
+    (function () {
+      const saved = localStorage.getItem('theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', saved);
+      window.addEventListener('DOMContentLoaded', function () {
+        const cb = document.getElementById('themeToggle');
+        if (cb) cb.checked = saved === 'dark';
+      });
+    })();
+    function toggleTheme(cb) {
+      const theme = cb.checked ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+    }
+  </script>
+</head>
+<body>
+
+  <div class="theme-toggle-wrapper">
+    <span class="toggle-icon">☀️</span>
+    <label class="toggle-switch">
+      <input type="checkbox" id="themeToggle" onchange="toggleTheme(this)">
+      <span class="track"><span class="thumb"></span></span>
+    </label>
+    <span class="toggle-icon">🌙</span>
+  </div>
+
+  <div class="container">
+
+    <header>
+      <h1>✈️ 공항 영어 단어장</h1>
+      <p>공항에서 꼭 필요한 영어 단어와 표현을 정리했습니다.</p>
+    </header>
+
+    <div class="section">
+      <h2>1. 공항 장소</h2>
+      <table>
+        <tr><th>영어</th><th>한국어</th></tr>
+        <tr><td>Airport</td><td>공항</td></tr>
+        <tr><td>Terminal</td><td>터미널</td></tr>
+        <tr><td>Departure Hall</td><td>출국장</td></tr>
+        <tr><td>Arrival Hall</td><td>입국장</td></tr>
+        <tr><td>Check-in Counter</td><td>탑승 수속 카운터</td></tr>
+        <tr><td>Security Check</td><td>보안 검색대</td></tr>
+        <tr><td>Immigration</td><td>출입국 심사대</td></tr>
+        <tr><td>Customs</td><td>세관</td></tr>
+        <tr><td>Boarding Gate</td><td>탑승 게이트</td></tr>
+        <tr><td>Duty-Free Shop</td><td>면세점</td></tr>
+        <tr><td>Baggage Claim</td><td>수하물 찾는 곳</td></tr>
+        <tr><td>Lounge</td><td>라운지</td></tr>
+        <tr><td>Transit Area</td><td>환승 구역</td></tr>
+        <tr><td>Information Desk</td><td>안내 데스크</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>2. 탑승 수속 (Check-in)</h2>
+      <table>
+        <tr><th>영어</th><th>한국어</th></tr>
+        <tr><td>Passport</td><td>여권</td></tr>
+        <tr><td>Boarding Pass</td><td>탑승권</td></tr>
+        <tr><td>Ticket</td><td>티켓</td></tr>
+        <tr><td>Reservation</td><td>예약</td></tr>
+        <tr><td>Seat</td><td>좌석</td></tr>
+        <tr><td>Window Seat</td><td>창가 좌석</td></tr>
+        <tr><td>Aisle Seat</td><td>통로 좌석</td></tr>
+        <tr><td>Checked Baggage</td><td>위탁 수하물</td></tr>
+        <tr><td>Carry-on Baggage</td><td>기내 수하물</td></tr>
+        <tr><td>Overweight</td><td>초과 무게</td></tr>
+        <tr><td>Luggage Tag</td><td>수하물 태그</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>3. 비행기 관련</h2>
+      <table>
+        <tr><th>영어</th><th>한국어</th></tr>
+        <tr><td>Flight</td><td>항공편</td></tr>
+        <tr><td>Flight Number</td><td>항공편 번호</td></tr>
+        <tr><td>Departure</td><td>출발</td></tr>
+        <tr><td>Arrival</td><td>도착</td></tr>
+        <tr><td>Boarding</td><td>탑승</td></tr>
+        <tr><td>Delay</td><td>지연</td></tr>
+        <tr><td>Cancelled</td><td>취소됨</td></tr>
+        <tr><td>On Time</td><td>정시</td></tr>
+        <tr><td>Transit / Layover</td><td>환승</td></tr>
+        <tr><td>Domestic</td><td>국내선</td></tr>
+        <tr><td>International</td><td>국제선</td></tr>
+        <tr><td>Economy Class</td><td>이코노미석</td></tr>
+        <tr><td>Business Class</td><td>비즈니스석</td></tr>
+        <tr><td>First Class</td><td>일등석</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>4. 입국 심사 (Immigration)</h2>
+      <table>
+        <tr><th>영어</th><th>한국어</th></tr>
+        <tr><td>Nationality</td><td>국적</td></tr>
+        <tr><td>Purpose of Visit</td><td>방문 목적</td></tr>
+        <tr><td>Tourism / Sightseeing</td><td>관광</td></tr>
+        <tr><td>Business</td><td>업무 / 출장</td></tr>
+        <tr><td>Length of Stay</td><td>체류 기간</td></tr>
+        <tr><td>Address in (Country)</td><td>숙소 주소</td></tr>
+        <tr><td>Visa</td><td>비자</td></tr>
+        <tr><td>Declaration Form</td><td>신고서</td></tr>
+        <tr><td>Nothing to Declare</td><td>신고할 것 없음</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>5. 자주 쓰는 표현</h2>
+      <table class="phrase">
+        <tr><th>영어 표현</th><th>한국어 뜻</th></tr>
+        <tr><td>Where is the boarding gate?</td><td>탑승 게이트가 어디인가요?</td></tr>
+        <tr><td>I'd like a window seat, please.</td><td>창가 좌석으로 주세요.</td></tr>
+        <tr><td>How many bags can I check in?</td><td>수하물을 몇 개까지 부칠 수 있나요?</td></tr>
+        <tr><td>Is my flight on time?</td><td>제 항공편이 정시 출발인가요?</td></tr>
+        <tr><td>My flight has been delayed.</td><td>제 항공편이 지연되었어요.</td></tr>
+        <tr><td>I missed my flight.</td><td>비행기를 놓쳤어요.</td></tr>
+        <tr><td>Where can I pick up my baggage?</td><td>수하물은 어디서 찾나요?</td></tr>
+        <tr><td>My baggage is lost.</td><td>제 수하물을 분실했어요.</td></tr>
+        <tr><td>I'm here for tourism.</td><td>관광 목적으로 왔습니다.</td></tr>
+        <tr><td>I'll be staying for 7 days.</td><td>7일 동안 머물 예정입니다.</td></tr>
+        <tr><td>I have nothing to declare.</td><td>신고할 것이 없습니다.</td></tr>
+        <tr><td>Can I get a transit visa?</td><td>환승 비자를 받을 수 있나요?</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <h2>6. 기내에서 (On the Plane)</h2>
+      <table>
+        <tr><th>영어</th><th>한국어</th></tr>
+        <tr><td>Fasten your seatbelt.</td><td>안전벨트를 매세요.</td></tr>
+        <tr><td>Overhead bin</td><td>머리 위 짐칸</td></tr>
+        <tr><td>Life jacket</td><td>구명조끼</td></tr>
+        <tr><td>Emergency exit</td><td>비상구</td></tr>
+        <tr><td>Meal service</td><td>기내식 서비스</td></tr>
+        <tr><td>Turbulence</td><td>난기류</td></tr>
+        <tr><td>Landing</td><td>착륙</td></tr>
+        <tr><td>Takeoff</td><td>이륙</td></tr>
+        <tr><td>Flight attendant</td><td>승무원</td></tr>
+        <tr><td>Pilot</td><td>파일럿 / 기장</td></tr>
+      </table>
+    </div>
+
+    <div class="tip">
+      <b>Tip!</b> 모르는 단어가 있으면<br>
+      <b>"Could you repeat that, please?"</b> (다시 말씀해 주시겠어요?) 라고 말해보세요!
+    </div>
+
+  </div>
+</body>
+</html>
